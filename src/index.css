@@ -1,0 +1,51 @@
+.auth-container{
+  background-image: url(/src/assets/images/auth-bg.jpg);
+  background-position: center center;
+  background-size: cover;
+}
+
+.bg-overlay{
+  background: linear-gradient(45deg ,rgba(47, 140, 96, 0.8) , rgba(0, 0, 0, 0.6));
+}
+
+.input-group-text {
+  position: relative;
+  background-color: #F7F7F7;
+  color: #8391A1;
+}
+
+/* apply divider ONLY to left icons */
+.input-group-text:not(.pass-toggle)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background-color: #8391A1;
+}
+
+.pass-toggle {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* optional divider for toggle (left side instead of right) */
+.pass-toggle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background-color: #8391A1;
+}
+
+/* hover effect */
+.pass-toggle:hover {
+  color: #4AA35A;
+  background-color: #eee;
+}
