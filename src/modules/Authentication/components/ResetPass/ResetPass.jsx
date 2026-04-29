@@ -1,8 +1,8 @@
-import axios from "axios";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { AuthAPI } from "../../../../api/index";
 
 export default function ResetPass() {
   const [showPassword, setShowPassword] = useState(false);
@@ -12,7 +12,7 @@ export default function ResetPass() {
 
   const onSubmit = async(data)=>{
     try {
-      const response = await axios.post('https://upskilling-egypt.com:3006/api/v1/Users/Reset', data);
+      const response = await AuthAPI.ResetPassword(data);
       toast.success(response.data.message);
       navigate('/login')
     } catch (error) {
@@ -38,7 +38,7 @@ export default function ResetPass() {
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="input-group mt-4">
           <span className="input-group-text border-0">
-            <i class="fa-regular fa-envelope"></i>
+            <i className="fa-regular fa-envelope"></i>
           </span>
           <input 
             type="email" 

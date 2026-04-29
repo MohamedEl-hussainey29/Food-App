@@ -1,7 +1,7 @@
-import axios from "axios";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { AuthAPI } from "../../../../api/index";
 
 export default function ForgetPass() {
   const navigate = useNavigate();
@@ -9,7 +9,7 @@ export default function ForgetPass() {
 
   const onSubmit = async(data)=>{
     try {
-      const response = await axios.post('https://upskilling-egypt.com:3006/api/v1/Users/Reset/Request', data);
+      const response = await AuthAPI.ForgetPassword(data);
       toast.success(response.data.message);
       navigate('/reset-pass')
     } catch (error) {

@@ -49,3 +49,41 @@
   color: #4AA35A;
   background-color: #eee;
 }
+
+.avatar-img{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #F4CE9B;
+}
+
+.header-bg{
+  background-image: url(./assets/images//header.svg);
+  background-size: cover;
+  background-color: rgba(0, 146, 71, 1);
+}
+
+.sidebar-container .ps-sidebar-container{
+  background-color: rgba(31, 38, 62, 1);
+  height: 100vh;
+  border-top-right-radius: 58px;
+}
+
+.sidebar-container .ps-menu-button{
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+.sidebar-container .ps-menu-button:hover{
+  background-color: rgba(0, 146, 71, 0.1) !important;
+  border-left: 4px solid rgba(0, 146, 71, 1);
+}
+.sidebar-container .active {
+  background-color: rgba(0, 146, 71, 0.1) !important;
+}
+.ps-menu-button.active {
+  border-left: 4px solid rgba(0, 146, 71, 1)
+}
+
+.sidebar-container .ps-sidebar-root{
+  border: none;
+}

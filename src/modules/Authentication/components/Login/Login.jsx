@@ -1,18 +1,20 @@
-import axios from "axios";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { AuthAPI } from "../../../../api/index";
 
-export default function Login() {
+
+export default function Login({saveLoginData}) {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   let {register, formState:{errors}, handleSubmit} = useForm();
 
   const onSubmit = async(data)=>{
     try {
-      const response = await axios.post('https://upskilling-egypt.com:3006/api/v1/Users/Login', data);
+      const response = await AuthAPI.Login(data);
       localStorage.setItem('token',response.data.token);
+      saveLoginData();
       toast.success("Logged in!");
       navigate('/dashboard')
     } catch (error) {
