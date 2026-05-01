@@ -1,20 +1,114 @@
 import Header from "../../../Shared/components/Header/Header";
 import headerImg from "../../../../assets/images/recipesHeader.png"
+import { CategoriesAPI } from "../../../../api";
+import { useEffect, useState } from "react";
+import NoData from "../../../Shared/components/NoData/NoData";
+import { toast } from "react-toastify";
+import DeleteConfirmation from "../../../Shared/components/DeleteConfirmation/DeleteConfirmation";
 
 export default function CategoriesList() {
+  const [categoriesList , setCategoriesList] = useState([]);
+  const [categoryData , setCategoryData] = useState();
+
+  const [loading, setLoading] = useState(true);
+
+  const [show, setShow] = useState(false);
+  const handleClose = () => setShow(false);
+  const handleShow = (category) =>{ 
+    setCategoryData(category)
+    setShow(true);
+  }
+
+  const deleteCategory = async(id)=>{
+    try {
+      // eslint-disable-next-line no-unused-vars
+      const response = await CategoriesAPI.DeleteCategory(id);
+      const updatedList = categoriesList.filter((item)=> item.id != id)
+      setCategoriesList(updatedList)
+      handleClose();
+      toast.success('Category is deleted successfully!')
+    } catch (error) {
+      toast.error(error)
+    }
+  }
+
+
+  useEffect(() => {
+    const getList = async () => {
+      try {
+        const response = await CategoriesAPI.GetCategories();
+        setCategoriesList(response?.data?.data);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getList();
+  }, []);
+
   return (
     <>
+      <div>
+        <Header
+          title={
+            <>
+              <strong style={{fontSize:'40px' , fontWeight:'700'}}>categories </strong>item
+            </>
+          }
+          description={"You can now add your items that any user can order it from the Application and you can edit"}
+          imageUrl={headerImg}
+        />
+      </div>
+      <div className="list-text d-flex justify-content-between my-4">
         <div>
-          <Header
-            title={
-              <>
-                <strong style={{fontSize:'40px' , fontWeight:'700'}}>categories </strong>item
-              </>
-            }
-            description={"You can now add your items that any user can order it from the Application and you can edit"}
-            imageUrl={headerImg}
-          />
+          <h3>Categories Table Details</h3>
+          <span>You can check all details</span>
         </div>
+        <div>
+          <button className="btn btn-success py-3 px-5">Add New Category</button>
+        </div>
+      </div>
+      <DeleteConfirmation show={show} handleClose={handleClose} onDelete={deleteCategory} item='Category' itemData={categoryData}/>
+      <div>
+        <table className={`table ${categoriesList.length > 0 ? "table-striped" : ""}`}>
+          <thead className="table-secondary">
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Creation Date</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+            <tbody>
+              {loading ? (
+                <tr>
+                  <td colSpan="4" className="text-center py-5">
+                    <div className="spinner-border text-success" role="status"></div>
+                  </td>
+                </tr>
+              ) :categoriesList.length > 0 ? 
+                  categoriesList.map((item)=>(
+                    <tr key={item?.id}>
+                      <td scope="row">{item?.id}</td>
+                      <td>{item?.name}</td>
+                      <td>{item?.creationDate}</td>
+                      <td style={{fontSize:'20px'}}>
+                        <i className="fa-regular fa-pen-to-square text-warning mx-2" />
+                        <i onClick={()=>handleShow(item)} className="fa-regular fa-trash-can text-danger" />
+                      </td>
+                    </tr>
+                  )) :(
+                    <tr>
+                      <td colSpan="4" className="no-data-row">
+                        <NoData />
+                      </td>
+                    </tr>
+                  )}
+            </tbody>
+        </table>
+      </div>
     </>
   )
 }

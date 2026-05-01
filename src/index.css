@@ -14,7 +14,6 @@
   color: #8391A1;
 }
 
-/* apply divider ONLY to left icons */
 .input-group-text:not(.pass-toggle)::after {
   content: "";
   position: absolute;
@@ -33,7 +32,6 @@
   justify-content: center;
 }
 
-/* optional divider for toggle (left side instead of right) */
 .pass-toggle::before {
   content: "";
   position: absolute;
@@ -44,7 +42,6 @@
   background-color: #8391A1;
 }
 
-/* hover effect */
 .pass-toggle:hover {
   color: #4AA35A;
   background-color: #eee;
@@ -63,10 +60,13 @@
   background-color: rgba(0, 146, 71, 1);
 }
 
+
+
 .sidebar-container .ps-sidebar-container{
   background-color: rgba(31, 38, 62, 1);
   height: 100vh;
   border-top-right-radius: 58px;
+  
 }
 
 .sidebar-container .ps-menu-button{
@@ -86,4 +86,68 @@
 
 .sidebar-container .ps-sidebar-root{
   border: none;
+}
+
+.list-text h3{
+  color: rgba(31, 38, 62, 1);
+}
+.list-text span{
+  color: rgba(31, 38, 62, 1);
+}
+.list-text Button{
+  background-color: rgba(0, 146, 71, 1);
+  border: none;
+  color: #FFF;  
+}
+
+
+/* Table layout */
+.table {
+  border-collapse: separate !important;
+  border-spacing: 0 12px;
+  background: transparent;
+}
+
+/* HEADER (like a single card) */
+thead th {
+  background-color: #dfe3e8 !important;
+  padding: 18px 24px !important;
+  border: none !important;
+  font-weight: 600;
+  color: #2c2c2c;
+}
+
+/* header rounded */
+thead th:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+thead th:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* BODY ROWS (card style) */
+tbody tr {
+  background-color: #f8f9fb;
+  transition: all 0.2s ease;
+}
+
+/* remove default borders */
+tbody td {
+  border: none !important;
+  padding: 18px 24px !important;
+  vertical-align: middle;
+}
+
+
+/* ACTION ICONS */
+tbody td i {
+  cursor: pointer;
+}
+
+.table-img{
+  width: 56px;
+  height: 56px;
 }
