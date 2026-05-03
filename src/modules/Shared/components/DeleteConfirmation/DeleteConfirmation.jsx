@@ -13,7 +13,7 @@ export default function DeleteConfirmation({show,handleClose,onDelete,item,itemD
           <div className="text-center">
             <img src={noDataImg} alt="noData" />
             <h3 className='my-2' style={{color:'rgba(73, 73, 73, 1)'}}>Delete this {item}!</h3>
-            <p style={{color:'rgba(73, 73, 73, 0.6)'}}>are you sure you want to delete {itemData?.name} ? if you are sure just click on delete it</p>
+            <p style={{color:'rgba(73, 73, 73, 0.6)'}}>are you sure you want to delete {itemData?.name || itemData?.userName} ? if you are sure just click on delete it</p>
           </div>
         </Modal.Body>
         <Modal.Footer>

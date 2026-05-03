@@ -13,6 +13,7 @@ export default function Login({saveLoginData}) {
   const onSubmit = async(data)=>{
     try {
       const response = await AuthAPI.Login(data);
+      console.log(response)
       localStorage.setItem('token',response.data.token);
       saveLoginData();
       toast.success("Logged in!");

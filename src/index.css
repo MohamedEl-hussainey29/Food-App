@@ -1,3 +1,9 @@
+/* General Styles */
+
+.cursor-pointer{
+  cursor: pointer !important;
+}
+/* ***************************************** */
 .auth-container{
   background-image: url(/src/assets/images/auth-bg.jpg);
   background-position: center center;
@@ -150,4 +156,8 @@ tbody td i {
 .table-img{
   width: 56px;
   height: 56px;
+}
+
+.dropdown-menu i {
+  color: rgba(0, 146, 71, 1);
 }

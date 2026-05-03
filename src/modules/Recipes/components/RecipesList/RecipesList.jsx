@@ -74,7 +74,7 @@ export default function RecipesList() {
       <DeleteConfirmation show={show} handleClose={handleClose} onDelete={deleteRecipe} item='Recipe' itemData={recipeData}/>
       <div>
         <table className={`table ${recipeList.length > 0 ? "table-striped" : ""}`}>
-          <thead className="table-secondary">
+          <thead className="table-secondary text-center">
             <tr>
               <th scope="col">#</th>
               <th scope="col">Name</th>
@@ -95,7 +95,7 @@ export default function RecipesList() {
                 </tr>
               ) :recipeList.length > 0 ? 
                   recipeList.map((item)=>(
-                    <tr key={item?.id}>
+                    <tr key={item?.id} className="text-center">
                       <td scope="row">{item?.id}</td>
                       <td>{item?.name}</td>
                       <td><img src={item?.imagePath ?`https://upskilling-egypt.com:3006/${item?.imagePath}`:noDataImg} className="table-img rounded"/></td>
@@ -103,9 +103,27 @@ export default function RecipesList() {
                       <td>{item?.description}</td>
                       <td>{item?.tag.name}</td>
                       <td>{item?.category[0]?.name}</td>
-                      <td style={{fontSize:'20px'}}>
-                        <i className="fa-regular fa-pen-to-square text-warning mx-2" />
-                        <i onClick={()=>handleShow(item)} className="fa-regular fa-trash-can text-danger" />
+                      <td>
+                        <div className="dropdown">
+                          <i className="fa-solid fa-ellipsis" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false"/>
+                          <ul className="dropdown-menu rounded-4 p-2" aria-labelledby="dropdownMenuButton1">
+                            <li>
+                              <span className="cursor-pointer">
+                                <i className="fa-regular fa-eye" /> View
+                              </span>
+                            </li>
+                            <li className=" my-3">
+                              <span className="cursor-pointer">
+                                <i className="fa-regular fa-pen-to-square" /> Edit
+                              </span>
+                            </li>
+                            <li>
+                              <span onClick={()=>handleShow(item)} className="cursor-pointer">
+                                <i className="fa-regular fa-trash-can" /> Delete
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
                       </td>
                     </tr>
                   )) :(
