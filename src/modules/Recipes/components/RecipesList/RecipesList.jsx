@@ -7,9 +7,12 @@ import NoData from "../../../Shared/components/NoData/NoData";
 import Modal from 'react-bootstrap/Modal';
 import { toast } from "react-toastify";
 import DeleteConfirmation from "../../../Shared/components/DeleteConfirmation/DeleteConfirmation";
+import { useNavigate } from "react-router-dom";
 
 
 export default function RecipesList() {
+  const navigate = useNavigate();
+
   const [recipeList , setRecipeList] = useState([]);
   const [recipeData , setRecipeData] = useState();
 
@@ -68,7 +71,7 @@ export default function RecipesList() {
           <span>You can check all details</span>
         </div>
         <div>
-          <button className="btn btn-success py-3 px-5">Add New Recipe</button>
+          <button className="btn btn-success py-3 px-5" onClick={()=>navigate("/dashboard/recipe-data")}>Add New Recipe</button>
         </div>
       </div>
       <DeleteConfirmation show={show} handleClose={handleClose} onDelete={deleteRecipe} item='Recipe' itemData={recipeData}/>

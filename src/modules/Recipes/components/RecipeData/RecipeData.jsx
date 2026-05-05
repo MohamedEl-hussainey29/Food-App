@@ -1,6 +1,11 @@
+import FillRecipe from "../FillRecipe/FillRecipe";
 
 export default function RecipeData() {
   return (
-    <>RecipeData</>
+    <>
+      <div>
+        <FillRecipe page={"recipeData"}/>
+      </div>
+    </>
   )
 }

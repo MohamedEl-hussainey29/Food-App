@@ -5,7 +5,7 @@ import Modal from 'react-bootstrap/Modal';
 export default function DeleteConfirmation({show,handleClose,onDelete,item,itemData}) {
   return (
     <>
-      <Modal show={show} onHide={handleClose}>
+      <Modal show={show} onHide={handleClose} centered>
         <div className="d-flex justify-content-end">
           <button className="btn btn-outline-danger rounded-circle fw-bold m-3" onClick={handleClose}>X</button>
         </div>

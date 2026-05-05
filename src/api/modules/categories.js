@@ -5,17 +5,14 @@ export const GetCategories = ()=>{
    return axiosClient.get('/Category');
 }
 
-// export const CreateCategory = (data)=>{
-   
-// }
+export const CreateCategory = (data)=>{
+   return axiosClient.post('/Category',data);
 
-// export const GetCategoryById = (id)=>{
-   
-// }
+}
 
-// export const UpdateCatgeory = (data)=>{
-   
-// }
+export const UpdateCatgeory = (id , data)=>{
+   return axiosClient.put(`/Category/${id}`,data);
+}
 
 export const DeleteCategory = (id)=>{
    return axiosClient.delete(`/Category/${id}`)

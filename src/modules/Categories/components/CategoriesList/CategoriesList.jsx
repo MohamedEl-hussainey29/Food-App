@@ -5,19 +5,38 @@ import { useEffect, useState } from "react";
 import NoData from "../../../Shared/components/NoData/NoData";
 import { toast } from "react-toastify";
 import DeleteConfirmation from "../../../Shared/components/DeleteConfirmation/DeleteConfirmation";
+import CategoryData from "../CategoryData/CategoryData";
 
 export default function CategoriesList() {
   const [categoriesList , setCategoriesList] = useState([]);
   const [categoryData , setCategoryData] = useState();
 
+  const [isEdit, setIsEdit] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState(null);
+
   const [loading, setLoading] = useState(true);
 
-  const [show, setShow] = useState(false);
-  const handleClose = () => setShow(false);
-  const handleShow = (category) =>{ 
+  const [showDelete, setShowDelete] = useState(false);
+  const handleCloseDelete = () => setShowDelete(false);
+  const handleShowDelete = (category) =>{ 
     setCategoryData(category)
-    setShow(true);
+    setShowDelete(true);
   }
+
+  const [showForm, setShowForm] = useState(false);
+
+  const handleCloseForm = () => setShowForm(false);
+  const handleShowAdd = () => {
+    setIsEdit(false);
+    setSelectedCategory(null);
+    setShowForm(true);
+  };
+
+  const handleShowEdit = (category) => {
+    setIsEdit(true);
+    setSelectedCategory(category);
+    setShowForm(true);
+  };
 
   const deleteCategory = async(id)=>{
     try {
@@ -25,16 +44,14 @@ export default function CategoriesList() {
       const response = await CategoriesAPI.DeleteCategory(id);
       const updatedList = categoriesList.filter((item)=> item.id != id)
       setCategoriesList(updatedList)
-      handleClose();
+      handleCloseDelete();
       toast.success('Category is deleted successfully!')
     } catch (error) {
       toast.error(error)
     }
   }
 
-
-  useEffect(() => {
-    const getList = async () => {
+      const getList = async () => {
       try {
         const response = await CategoriesAPI.GetCategories();
         setCategoriesList(response?.data?.data);
@@ -45,6 +62,8 @@ export default function CategoriesList() {
       }
     };
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     getList();
   }, []);
 
@@ -67,10 +86,11 @@ export default function CategoriesList() {
           <span>You can check all details</span>
         </div>
         <div>
-          <button className="btn btn-success py-3 px-5">Add New Category</button>
+          <button className="btn btn-success py-3 px-5" onClick={handleShowAdd}>Add New Category</button>
         </div>
       </div>
-      <DeleteConfirmation show={show} handleClose={handleClose} onDelete={deleteCategory} item='Category' itemData={categoryData}/>
+      <CategoryData show={showForm} handleClose={handleCloseForm} refreshList={getList} isEdit={isEdit} categoryData={selectedCategory}/>
+      <DeleteConfirmation show={showDelete} handleClose={handleCloseDelete} onDelete={deleteCategory} item='Category' itemData={categoryData}/>
       <div>
         <table className={`table ${categoriesList.length > 0 ? "table-striped" : ""}`}>
           <thead className="table-secondary text-center">
@@ -104,12 +124,12 @@ export default function CategoriesList() {
                               </span>
                             </li>
                             <li className=" my-3">
-                              <span className="cursor-pointer">
+                              <span onClick={()=>handleShowEdit(item)} className="cursor-pointer">
                                 <i className="fa-regular fa-pen-to-square" /> Edit
                               </span>
                             </li>
                             <li>
-                              <span onClick={()=>handleShow(item)} className="cursor-pointer">
+                              <span onClick={()=>handleShowDelete(item)} className="cursor-pointer">
                                 <i className="fa-regular fa-trash-can" /> Delete
                               </span>
                             </li>

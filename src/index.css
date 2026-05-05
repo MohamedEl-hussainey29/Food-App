@@ -161,3 +161,24 @@ tbody td i {
 .dropdown-menu i {
   color: rgba(0, 146, 71, 1);
 }
+
+.notFound-bg {
+  background-image: url("./assets/images/not-found-bg.png");
+  background-repeat: no-repeat;
+  background-color: #FFF;
+  background-size: contain;
+  background-position: right center;
+}
+
+@media (max-width: 768px) {
+  .notFound-bg {
+    background-size: 70%;
+    background-position: bottom right; 
+  }
+  
+  .notFound-text {
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+  }
+}
