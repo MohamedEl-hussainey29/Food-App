@@ -40,7 +40,6 @@ export default function UsersList() {
       const getList = async () => {
         try {
           const response = await UsersAPI.GetUsers();
-          console.log(response);
           setUsersList(response?.data?.data)
         } catch (error) {
           console.log(error);

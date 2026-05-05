@@ -65,6 +65,7 @@ const [loginData, setLoginData] = useState(() => {
         {index:true , element:<Dashboard loginData={loginData}/>},
         {path:'recipes' , element:<RecipesList/>},
         {path:'recipe-data' , element:<RecipeData/>},
+        {path:'recipe-data/:id' , element:<RecipeData/>},
         {path:'categories' , element:<CategoriesList/>},
         {path:'users' , element:<UsersList/>},
         {path:'favourites' , element:<FavList/>},

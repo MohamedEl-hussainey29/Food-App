@@ -116,7 +116,7 @@ export default function RecipesList() {
                               </span>
                             </li>
                             <li className=" my-3">
-                              <span className="cursor-pointer">
+                              <span className="cursor-pointer" onClick={() => navigate(`/dashboard/recipe-data/${item.id}`)}>
                                 <i className="fa-regular fa-pen-to-square" /> Edit
                               </span>
                             </li>
